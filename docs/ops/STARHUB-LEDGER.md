@@ -13,6 +13,7 @@
 
 | 条目 ID | 标签 | 日期 | 涉及模块 | 一句话摘要 |
 |---|---|---|---|---|
+| [UPD-20261130-001](#upd-20261130-001) | `[UPD][NET][BUGFIX]` | 2026-11-30 | `docs` | **自建 DERP 宿主机 `TCP 41641` vs `UDP 41641` 协议错配排坑净室入库**：记录云防火墙误配 `TCP 41641` 导致中继机自身流量与反向代理备路静默退化为 TCP-over-TCP DERP 回环套娃中继的定界法（`tailscale ping` 必升 `via <ip>:41641`）与声明式+实盘双门禁根治方案 |
 | [UPD-20261126-001](#upd-20261126-001) | `[UPD][NET][HARDENING]` | 2026-11-26 | `starhub-ctl` / `starhub-doctor` / `templates` / `docs` | **五项一线生产组网加固净室反哺**：消除海外 DoH/DoT 单节点 SPOF（改绑 `#AutoSelect` + `doctor`/`audit` 双重防回退门禁）、内置多客户端源 IP 物理隔离（`DevDedicated`/`MediaDedicated` 保国内直连）与实时语音单跳隔离（`VoiceRealtime`）、升级 `sing-box` 双端口（`:8080 + :443`）模板，并补齐热重载防 60s `unknown` 盲窗与 Ubuntu 24.04 SSH 避坑 SOP |
 | [UPD-20261114-003](#upd-20261114-003) | `[UPD][SECURITY][MCP]` | 2026-11-14 | `starhub-ctl` / `profiles` / `tests` / `README` | **StarHub Kit `v1.3.0` 自主 AI 沙箱防火墙预设（`ai-sandbox`）、跨平台四后端（`nftables` / `macOS pf` / `Tailscale ACL` / `Sing-box`）与零依赖原生 `MCP Server` 发布**：打通 Claude Code / Cursor / Codex 内网防渗透隔离与主流操作系统/代理栈一键导出 |
 | [UPD-20261114-002](#upd-20261114-002) | `[UPD][UX][SECURITY]` | 2026-11-14 | `starhub-ctl` / `README` / `SECURITY` / `flake.nix` | **StarHub Kit `v1.2.0` 模块化无特权预览（`--only` + `--dry-run`）、逐比特可重现归档（`archive --verify`）、原生 Nix Flake 与 OSPS Baseline L3 对齐发布**：降低外部上手门槛，首屏去内部代号化并内嵌 15 秒高清矢量终端动图 |
@@ -26,6 +27,14 @@
 ---
 
 ## 二、详细变更与闭环流水（Chronological Details · Newest First）
+
+### UPD-20261130-001
+- **标题**：`[UPD][NET][BUGFIX]` 自建 DERP 宿主机 `TCP 41641` vs `UDP 41641` 防火墙协议错配排坑与双门禁防退化指南
+- **日期**：`2026-11-30`
+- **核心交付清单**：
+  - 在 [03-排障与急救手册.md](../03-排障与急救手册.md) 与英文手册 [ARCHITECTURE-AND-PLAYBOOK-EN.md](../ARCHITECTURE-AND-PLAYBOOK-EN.md) 中净室增补第 6/7 项一线生产故障模式：当自建 DERP 宿主机在云防火墙中误将 WireGuard 端口放行为 `TCP 41641` 而非 `UDP 41641` 时，由于 `:443/:8443` DERP 与 `:3478` STUN 仍正常工作，`tailscale status` 表面一切健康，但所有节点与 DERP 宿主机自身的通信（含该机承载的反向代理备路回源）会静默退化为 TCP-over-TCP DERP 回环套娃中继；给出 `tailscale ping -c 3 <derp_tailscale_ip>` 升级至 `via <public_ip>:41641` 验真标准及云防火墙规则修复 + 自动化巡检防退化方案。
+
+---
 
 ### UPD-20261126-001
 - **标题**：`[UPD][NET][HARDENING]` 五项一线生产组网加固净室反哺（DoH 防单点故障 / 源 IP 物理隔离 / 热重载防 60s 盲窗 / 双端口 Reality 与新节点初始化防自劫持 / 实时语音单跳隔离）

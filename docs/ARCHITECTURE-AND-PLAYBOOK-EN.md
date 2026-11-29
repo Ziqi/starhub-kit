@@ -86,6 +86,9 @@ Beyond the baseline split-DNS and `Section 9a` QUIC rules, five subtle productio
 5. **Cross-ISP Real-Time Voice Single-Hop Isolation (`VoiceRealtime`)**:
    - Latency-sensitive real-time ASR / voice streams (e.g., `wisprflow.ai`, `deepgram.com`) break audibly when routed through double-hop relays or oscillating `url-test` groups.
    - Keep regular browsing on `url-test` / `AutoSelect`, while binding real-time voice domains to a dedicated single-hop `fallback` group (`VoiceRealtime`) that contains **only** direct single-hop egress nodes (excluding relays).
+6. **Self-Hosted DERP Relay `TCP 41641` vs `UDP 41641` Firewall Mismatch (Silent TCP-over-TCP DERP Loopback)**:
+   - **Failure Mode**: When a self-hosted DERP relay (`203.0.113.10`) allows `TCP 443/8443` and `UDP 3478` but the cloud firewall mistakenly opens **`TCP 41641`** instead of **`UDP 41641`**, `tailscale status` still reports every peer healthy — yet direct WireGuard packets to/from the DERP host itself (including reverse-proxy backup upstreams hosted on the relay) silently fall back to **TCP-over-TCP DERP loopback relay**, causing `2–5×` latency spikes and TCP head-of-line blocking.
+   - **Verification & Fix**: Run `tailscale ping -c 3 <derp_tailscale_ip>` across mesh peers and confirm upgrade to native `via <public_ip>:41641` (UDP WireGuard direct) rather than staying stuck on `via DERP(...)`. Fix the cloud firewall rule strictly to **`UDP 41641`** and gate both declarative firewall metadata (zero `TCP 41641`) and live `tailscale ping` direct-UDP upgrade in automated doctor checks.
 
 ---
 
