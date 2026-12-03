@@ -458,6 +458,8 @@ def render_mihomo_guardrails(gt: dict) -> str:
 
     anti_loop = [
         "DST-PORT,3478,DIRECT",
+        "DST-PORT,41641,DIRECT",
+        "SRC-PORT,41641,DIRECT",
         "DOMAIN-SUFFIX,tailscale.com,DIRECT",
         "DOMAIN-SUFFIX,ts.net,DIRECT",
     ]
@@ -1044,6 +1046,8 @@ rules:
   # --- [1] Tailscale STUN, Control Plane & CGNAT Anti-Loop Direct Exemptions ---
   # Tip: Always add a new egress server's `/32,DIRECT,no-resolve` BEFORE SSH bootstrap!
   - DST-PORT,3478,DIRECT
+  - DST-PORT,41641,DIRECT
+  - SRC-PORT,41641,DIRECT
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - DOMAIN-SUFFIX,ts.net,DIRECT
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve

@@ -115,6 +115,8 @@ rules:
   # Section 1: Tailscale STUN/DERP & Egress Anti-Loop Direct Exemptions
   # NOTE: Before SSH bootstrap of any new egress VPS, add its /32 DIRECT rule here and hot-reload first.
   - DST-PORT,3478,DIRECT
+  - DST-PORT,41641,DIRECT
+  - SRC-PORT,41641,DIRECT
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - DOMAIN-SUFFIX,ts.net,DIRECT
   - DOMAIN-SUFFIX,example.net,DIRECT

@@ -23,6 +23,8 @@
   },
   "mandatory_anti_loop_rules": [
     "DST-PORT,3478,DIRECT",
+    "DST-PORT,41641,DIRECT",
+    "SRC-PORT,41641,DIRECT",
     "DOMAIN-SUFFIX,tailscale.com,DIRECT",
     "DOMAIN-SUFFIX,ts.net,DIRECT",
     "DOMAIN-SUFFIX,example.net,DIRECT",

@@ -13,6 +13,7 @@
 
 | 条目 ID | 标签 | 日期 | 涉及模块 | 一句话摘要 |
 |---|---|---|---|---|
+| [UPD-20261203-001](#upd-20261203-001) | `[UPD][NET][HARDENING]` | 2026-12-03 | `starhub-ctl` / `profiles` / `tests` / `docs` | **对称 WireGuard `DST-PORT + SRC-PORT,41641,DIRECT` 防非对称 NAT 回包漏网 & 跨境高丢包 `Mosh`/粘滞电源最佳实践入库**：在 `render_mihomo_guardrails`、网关基准模板与 `standalone` 规则包成对固化 `41641` 双向直连规则，补齐 `Mosh` 分场景回显预测（交互 `adaptive` / 看板 `never`）、`SSH ControlMaster` 串行预热、`tmux window-size latest` 与 Root 零写 `$HOME` 粘滞电源状态机净室指南及回归断言 |
 | [UPD-20261130-001](#upd-20261130-001) | `[UPD][NET][BUGFIX]` | 2026-11-30 | `docs` | **自建 DERP 宿主机 `TCP 41641` vs `UDP 41641` 协议错配排坑净室入库**：记录云防火墙误配 `TCP 41641` 导致中继机自身流量与反向代理备路静默退化为 TCP-over-TCP DERP 回环套娃中继的定界法（`tailscale ping` 必升 `via <ip>:41641`）与声明式+实盘双门禁根治方案 |
 | [UPD-20261126-001](#upd-20261126-001) | `[UPD][NET][HARDENING]` | 2026-11-26 | `starhub-ctl` / `starhub-doctor` / `templates` / `docs` | **五项一线生产组网加固净室反哺**：消除海外 DoH/DoT 单节点 SPOF（改绑 `#AutoSelect` + `doctor`/`audit` 双重防回退门禁）、内置多客户端源 IP 物理隔离（`DevDedicated`/`MediaDedicated` 保国内直连）与实时语音单跳隔离（`VoiceRealtime`）、升级 `sing-box` 双端口（`:8080 + :443`）模板，并补齐热重载防 60s `unknown` 盲窗与 Ubuntu 24.04 SSH 避坑 SOP |
 | [UPD-20261114-003](#upd-20261114-003) | `[UPD][SECURITY][MCP]` | 2026-11-14 | `starhub-ctl` / `profiles` / `tests` / `README` | **StarHub Kit `v1.3.0` 自主 AI 沙箱防火墙预设（`ai-sandbox`）、跨平台四后端（`nftables` / `macOS pf` / `Tailscale ACL` / `Sing-box`）与零依赖原生 `MCP Server` 发布**：打通 Claude Code / Cursor / Codex 内网防渗透隔离与主流操作系统/代理栈一键导出 |
@@ -27,6 +28,16 @@
 ---
 
 ## 二、详细变更与闭环流水（Chronological Details · Newest First）
+
+### UPD-20261203-001
+- **标题**：`[UPD][NET][HARDENING]` 对称 WireGuard `DST-PORT + SRC-PORT,41641,DIRECT` 防非对称 NAT 回包漏网与跨境 `Mosh`/粘滞电源净室反哺
+- **日期**：`2026-12-03`
+- **核心交付清单**：
+  1. **成对固化 `41641` 双向直连规则**：在 `scripts/starhub-ctl.py`（`render_mihomo_guardrails`）、`scripts/profiles/mihomo-shared-guardrails.yaml`、`scripts/mihomo-config-backup.yaml` 及免编译规则包中成对加入 `DST-PORT,41641,DIRECT` 与 `SRC-PORT,41641,DIRECT`，防止跨国非对称 NAT 打洞回包（目的端口为随机高位端口）误入代理隧道。
+  2. **高丢包跨境终端与移动工作站粘滞电源最佳实践**：在 [03-排障与急救手册.md](../03-排障与急救手册.md) 与 [ARCHITECTURE-AND-PLAYBOOK-EN.md](../ARCHITECTURE-AND-PLAYBOOK-EN.md) 净室沉淀 `Mosh` 分场景预测（交互 `adaptive` / TUI 看板 `never`）、`SSH ControlMaster` 串行预热、`tmux window-size latest` 与 Root 零写 `$HOME` 粘滞电源状态机（`/var/db/` 隔离、关电池 `tcpkeepalive/powernap`、开盖闲置休眠与 `<20%` 低电熔断）。
+  3. **自动化回归门禁**：`starhub-doctor.py` `DIM6-MIHOMO-GUARD` 与 `tests/test_coverage_gate.py` 强制断言 `DST-PORT,41641,DIRECT` 与 `SRC-PORT,41641,DIRECT` 成对存在。
+
+---
 
 ### UPD-20261130-001
 - **标题**：`[UPD][NET][BUGFIX]` 自建 DERP 宿主机 `TCP 41641` vs `UDP 41641` 防火墙协议错配排坑与双门禁防退化指南

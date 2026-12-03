@@ -277,6 +277,13 @@ def exercise_suite(ctl_mod, temp_root: pathlib.Path) -> None:
         mcp_out = io.BytesIO()
         assert ctl_mod.serve_mcp_stdio(temp_root, mcp_in, mcp_out) == 0
         assert b"starhub-kit" in mcp_out.getvalue() and b"Content-Length:" in mcp_out.getvalue()
+        for rel_p in (
+            "scripts/profiles/mihomo-shared-guardrails.yaml",
+            "scripts/profiles/standalone-mihomo-tailscale-guardrails.yaml",
+            "scripts/mihomo-config-backup.yaml",
+        ):
+            cfg_txt = (temp_root / rel_p).read_text(encoding="utf-8")
+            assert "DST-PORT,41641,DIRECT" in cfg_txt and "SRC-PORT,41641,DIRECT" in cfg_txt, rel_p
 
         # 7. CLI main() dispatch across subcommands (init, render, audit, archive, export-workstation, doctor)
         orig_argv = sys.argv[:]
